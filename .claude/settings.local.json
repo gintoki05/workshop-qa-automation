@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(node:*)"
+    ]
+  }
+}

@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop: QA Memanfaatkan AI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ===================== OPENING ===================== -->
+      <section>
+        <!-- Slide 1: Title -->
+        <section class="slide-title">
+          <div class="emoji-big"><i class="fa-solid fa-robot"></i></div>
+          <h1>Workshop: QA Memanfaatkan AI</h1>
+          <h3>Tingkatkan Produktivitas QA dengan Kecerdasan Buatan</h3>
+          <p style="margin-top: 2em; font-size: 0.6em; color: #94a3b8;">Workshop Sehari Penuh &bull; 2026</p>
+          <p style="font-size: 0.55em; color: #94a3b8;">oleh Ajie</p>
+        </section>
+
+        <!-- Slide 2: Agenda -->
+        <section>
+          <h2>Agenda Hari Ini</h2>
+          <div class="agenda-item"><span class="time">09:00 - 10:00</span> Sesi 1: Pengantar AI untuk QA</div>
+          <div class="agenda-item"><span class="time break-time">10:00 - 10:15</span> <em>Istirahat Kopi</em></div>
+          <div class="agenda-item"><span class="time">10:15 - 11:45</span> Sesi 2: AI untuk Penyusunan Test Case</div>
+          <div class="agenda-item"><span class="time break-time">11:45 - 13:00</span> <em>Istirahat Makan Siang</em></div>
+          <div class="agenda-item"><span class="time">13:00 - 14:30</span> Sesi 3: AI untuk Otomasi Testing (Bagian dari QA)</div>
+          <div class="agenda-item"><span class="time break-time">14:30 - 14:45</span> <em>Istirahat Kopi</em></div>
+          <div class="agenda-item"><span class="time">14:45 - 15:45</span> Sesi 4: Tools AI untuk Workflow QA</div>
+          <div class="agenda-item"><span class="time">15:45 - 16:15</span> Sesi 5: Praktik Terbaik &amp; Penutup</div>
+        </section>
+
+        <!-- Slide 3: Cakupan QA -->
+        <section>
+          <h2>Cakupan QA</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Aktivitas Kualitas</h4>
+              <ul>
+                <li>Review requirement &amp; analisis risiko</li>
+                <li>Strategi testing, test planning, test design</li>
+                <li>Functional, integration, API, UAT</li>
+                <li>Bug reporting, triage, dan metrik kualitas</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Aktivitas Eksekusi</h4>
+              <ul>
+                <li>Testing manual &amp; exploratory testing</li>
+                <li>Regression, smoke, sanity testing</li>
+                <li>Performance, security, compatibility</li>
+                <li>Automation testing <strong>(hanya salah satu bagian QA)</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-box" style="margin-top: 12px;">
+            <strong>Pesan utama:</strong> QA bukan hanya soal menulis skrip automation. QA memastikan kualitas produk secara end-to-end.
+          </div>
+        </section>
+
+        <!-- Slide 4: Ringkasan Jenis Testing -->
+        <section>
+          <h2>Ringkasan Jenis Testing</h2>
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Jenis Testing</th><th>Tujuan</th><th>Kapan Dipakai</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Black-box</strong></td><td>Validasi input-output tanpa lihat kode</td><td>Saat verifikasi requirement/acceptance</td></tr>
+              <tr><td><strong>Smoke</strong></td><td>Cek cepat fitur inti aplikasi</td><td>Setelah build/deploy baru</td></tr>
+              <tr><td><strong>Sanity</strong></td><td>Cek fokus area yang baru berubah</td><td>Setelah fix kecil/patch</td></tr>
+              <tr><td><strong>Regression</strong></td><td>Pastikan fitur lama tidak rusak</td><td>Setiap ada perubahan signifikan</td></tr>
+              <tr><td><strong>Exploratory</strong></td><td>Temukan risiko yang tidak terduga</td><td>Saat butuh insight di luar test case</td></tr>
+              <tr><td><strong>UAT</strong></td><td>Validasi dari sisi user/bisnis</td><td>Sebelum rilis ke production</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- ===================== SESI 1: Pengantar AI untuk QA ===================== -->
+      <section>
+        <!-- 1.1 Cover -->
+        <section>
+          <span class="tag">Sesi 1</span>
+          <h2>Pengantar AI untuk QA</h2>
+          <p>60 menit</p>
+        </section>
+
+        <!-- 1.2 Apa itu AI / LLM -->
+        <section>
+          <h2>Apa itu AI &amp; LLM?</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Artificial Intelligence</h4>
+              <p>Sistem komputer yang mampu melakukan tugas yang biasanya membutuhkan kecerdasan manusia: memahami bahasa, mengenali pola, membuat keputusan.</p>
+            </div>
+            <div class="card">
+              <h4>Large Language Model</h4>
+              <p>Model AI yang dilatih pada miliaran teks untuk memahami dan menghasilkan bahasa manusia. Contoh: GPT-4, Claude, Gemini.</p>
+            </div>
+          </div>
+          <div class="tip-box" style="margin-top: 20px;">
+            <strong>Analogi:</strong> LLM seperti rekan kerja yang sudah membaca semua dokumentasi, buku, dan artikel di internet &mdash; tapi perlu diarahkan dengan pertanyaan yang tepat.
+          </div>
+        </section>
+
+        <!-- 1.3 Bagaimana AI Bekerja -->
+        <section>
+          <h2>Bagaimana AI Bekerja? (Simplified)</h2>
+          <ol style="font-size: 0.7em; text-align: left;">
+            <li class="fragment"><strong>Training:</strong> Model dilatih pada miliaran teks &rarr; belajar pola bahasa</li>
+            <li class="fragment"><strong>Input (Prompt):</strong> Anda memberikan instruksi / pertanyaan</li>
+            <li class="fragment"><strong>Processing:</strong> Model memprediksi kata demi kata berdasarkan konteks</li>
+            <li class="fragment"><strong>Output:</strong> Menghasilkan respons yang relevan</li>
+          </ol>
+          <div class="tip-box fragment">
+            <strong>Penting:</strong> AI tidak "berpikir" seperti manusia. AI memprediksi token selanjutnya berdasarkan pola statistik. Maka kualitas <em>prompt</em> sangat menentukan kualitas output.
+          </div>
+        </section>
+
+        <!-- 1.4 AI Landscape untuk QA -->
+        <section>
+          <h2>AI Landscape untuk QA</h2>
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Tool</th><th>Kekuatan</th><th>Cocok Untuk</th></tr>
+            </thead>
+            <tbody>
+              <tr class="fragment"><td><strong>ChatGPT</strong> (OpenAI)</td><td>Serbaguna, plugin ecosystem</td><td>Test case generation, analisis requirement</td></tr>
+              <tr class="fragment"><td><strong>Claude</strong> (Anthropic)</td><td>Konteks panjang, analisis detail</td><td>Review dokumen test, strategi testing</td></tr>
+              <tr class="fragment"><td><strong>GitHub Copilot</strong></td><td>Terintegrasi di IDE</td><td>Menulis automation script</td></tr>
+              <tr class="fragment"><td><strong>Cursor</strong></td><td>AI-native IDE</td><td>Full test automation workflow</td></tr>
+              <tr class="fragment"><td><strong>Claude Code</strong></td><td>CLI agentic coding</td><td>Generate &amp; refactor test suite</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 1.5 Relevansi AI untuk QA: Before/After -->
+        <section>
+          <h2>QA Sebelum vs Sesudah AI</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Sebelum AI</h4>
+              <ul>
+                <li>Menulis test case manual: 2-4 jam</li>
+                <li>Generate test data: copy-paste &amp; edit</li>
+                <li>Debug flaky test: trial &amp; error</li>
+                <li>Review coverage: spreadsheet manual</li>
+                <li>Belajar framework baru: baca docs berjam-jam</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Dengan AI</h4>
+              <ul>
+                <li>Test case generation: 15-30 menit</li>
+                <li>Test data: prompt &rarr; langsung jadi</li>
+                <li>Debug: paste error &rarr; solusi instan</li>
+                <li>Coverage analysis: AI bantu identifikasi gap</li>
+                <li>Framework baru: AI sebagai tutor interaktif</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.6 Demo: AI Menjawab Pertanyaan QA -->
+        <section>
+          <h2>Demo: AI Menjawab Pertanyaan QA <span class="tag demo">Demo</span></h2>
+          <div class="prompt-box">
+            <span class="label">Prompt ke AI:</span>
+            Saya sedang menguji fitur login pada aplikasi e-commerce. Halaman login memiliki field email, password, dan tombol "Masuk". Ada juga opsi "Lupa Password" dan "Login dengan Google".<br><br>
+            Buatkan saya daftar test scenario yang mencakup positive, negative, edge case, dan security testing untuk fitur ini.
+          </div>
+          <p class="fragment" style="font-size: 0.65em; color: #64748b;">Perhatikan: satu prompt bisa menghasilkan 20+ test scenario dalam hitungan detik!</p>
+        </section>
+
+        <!-- 1.7 Mindset Shift -->
+        <section>
+          <h2>Mindset Shift: AI sebagai Pair Tester</h2>
+          <div class="two-col">
+            <div class="card">
+              <h4>Bukan Pengganti QA</h4>
+              <ul>
+                <li>AI tidak mengerti konteks bisnis Anda</li>
+                <li>AI tidak bisa melakukan exploratory testing</li>
+                <li>AI tidak punya intuisi tester berpengalaman</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Tapi Partner yang Kuat</h4>
+              <ul>
+                <li>Mempercepat tugas repetitif</li>
+                <li>Brainstorming test scenario</li>
+                <li>Membantu menulis &amp; debug kode</li>
+                <li>Tersedia 24/7, tidak pernah lelah</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-box fragment">
+            <strong>Mindset yang tepat:</strong> "AI membantu saya bekerja lebih cepat dan lebih baik" &mdash; bukan "AI menggantikan pekerjaan saya."
+          </div>
+        </section>
+
+        <!-- 1.8 Apa yang Bisa & Tidak Bisa -->
+        <section>
+          <h2>Apa yang Bisa &amp; Tidak Bisa Dilakukan AI</h2>
+          <div class="two-col">
+            <div class="card" style="border-left: 4px solid #16a34a;">
+              <h4 style="color: #16a34a;">Bisa</h4>
+              <ul style="font-size: 0.65em;">
+                <li>Generate test case dari requirement</li>
+                <li>Menulis automation script</li>
+                <li>Generate test data</li>
+                <li>Analisis log error</li>
+                <li>Refactor kode test</li>
+                <li>Menjelaskan kode yang kompleks</li>
+              </ul>
+            </div>
+            <div class="card" style="border-left: 4px solid #dc2626;">
+              <h4 style="color: #dc2626;">Tidak Bisa</h4>
+              <ul style="font-size: 0.65em;">
+                <li>Memahami konteks bisnis spesifik</li>
+                <li>Menggantikan exploratory testing</li>
+                <li>Menjamin 100% akurasi output</li>
+                <li>Mengakses sistem internal Anda</li>
+                <li>Membuat keputusan go/no-go</li>
+                <li>Menggantikan critical thinking QA</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.9 Key Takeaway -->
+        <section>
+          <h2>Key Takeaway Sesi 1</h2>
+          <div class="emoji-big"><i class="fa-solid fa-lightbulb"></i></div>
+          <ul style="font-size: 0.75em;">
+            <li class="fragment">AI/LLM adalah alat yang <span class="highlight">sangat powerful</span> untuk QA</li>
+            <li class="fragment">Kualitas output ditentukan oleh kualitas <span class="highlight">prompt</span></li>
+            <li class="fragment">AI = <span class="highlight">pair tester</span>, bukan pengganti</li>
+            <li class="fragment">Selalu <span class="highlight">validasi</span> output AI dengan expertise Anda</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- ===================== SESI 2: AI untuk Test Case Generation ===================== -->
+      <section>
+        <!-- 2.1 Cover -->
+        <section>
+          <span class="tag">Sesi 2</span>
+          <h2>AI untuk Test Case Generation</h2>
+          <p>90 menit</p>
+        </section>
+
+        <!-- 2.2 Intro Prompt Engineering -->
+        <section>
+          <h2>Apa itu Prompt Engineering?</h2>
+          <p style="font-size: 0.75em;">Seni dan teknik merancang instruksi untuk AI agar menghasilkan output yang <span class="highlight">akurat, relevan, dan actionable</span>.</p>
+          <div class="two-col fragment">
+            <div class="card">
+              <h4>Prompt Buruk</h4>
+              <p style="font-size: 0.65em;">"Buatkan test case untuk login"</p>
+              <p style="font-size: 0.6em; color: #dc2626;">Hasil: generik, tidak spesifik, tidak bisa langsung digunakan</p>
+            </div>
+            <div class="card">
+              <h4>Prompt Bagus</h4>
+              <p style="font-size: 0.65em;">"Bertindak sebagai Senior QA Engineer. Buatkan test case untuk fitur login aplikasi mobile banking dengan field email &amp; password, format tabel, mencakup positive, negative, dan security test."</p>
+              <p style="font-size: 0.6em; color: #16a34a;">Hasil: detail, terstruktur, langsung actionable</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.3 Anatomy of a Good Prompt -->
+        <section>
+          <h2>Anatomi Prompt yang Baik</h2>
+          <div class="prompt-box">
+            <span class="label">Struktur R-C-T-F:</span>
+            <strong style="color: #f87171;">Role:</strong> Bertindak sebagai Senior QA Engineer berpengalaman 10 tahun.<br><br>
+            <strong style="color: #60a5fa;">Context:</strong> Saya sedang menguji fitur checkout pada aplikasi e-commerce. User bisa bayar dengan transfer bank, e-wallet, dan kartu kredit.<br><br>
+            <strong style="color: #34d399;">Task:</strong> Buatkan test case yang mencakup happy path, negative scenario, edge case, dan integration test.<br><br>
+            <strong style="color: #fbbf24;">Format:</strong> Sajikan dalam tabel dengan kolom: Test ID, Scenario, Steps, Expected Result, Priority.
+          </div>
+        </section>
+
+        <!-- 2.4 Prompt Buruk vs Bagus -->
+        <section>
+          <h2>Contoh Nyata: Prompt Buruk vs Bagus</h2>
+          <div class="prompt-box">
+            <span class="label">Prompt Buruk:</span>
+            buatkan test case untuk fitur search
+          </div>
+          <div class="prompt-box fragment">
+            <span class="label">Prompt Bagus:</span>
+            Kamu adalah QA Lead di perusahaan e-commerce.<br><br>
+            Fitur: Search bar di halaman utama. Mendukung pencarian produk berdasarkan nama, kategori, dan SKU. Menampilkan autocomplete setelah 3 karakter. Hasil bisa difilter berdasarkan harga, rating, dan lokasi seller.<br><br>
+            Buatkan test case yang komprehensif meliputi:<br>
+            1. Functional testing (positive &amp; negative)<br>
+            2. Boundary value analysis<br>
+            3. Usability testing<br>
+            4. Performance consideration<br><br>
+            Format: tabel Markdown dengan kolom ID, Category, Test Scenario, Test Steps, Expected Result, Severity.
+          </div>
+        </section>
+
+        <!-- 2.5 Test Scenario dari User Story -->
+        <section>
+          <h2>Membuat Test Scenario dari User Story</h2>
+          <div class="prompt-box">
+            <span class="label">Prompt Template:</span>
+            Sebagai Senior QA Engineer, analisis user story berikut dan buatkan test scenario yang komprehensif:<br><br>
+            <strong>User Story:</strong><br>
+            "Sebagai pengguna, saya ingin bisa menambahkan produk ke wishlist agar saya bisa menyimpan produk yang ingin dibeli nanti."<br><br>
+            <strong>Acceptance Criteria:</strong><br>
+            - User harus login untuk menambah wishlist<br>
+            - Maksimal 50 item dalam wishlist<br>
+            - Produk yang sudah di wishlist menampilkan ikon hati berwarna merah<br>
+            - User bisa menghapus item dari wishlist<br><br>
+            Buatkan test scenario mencakup: happy path, negative, edge case, dan cross-feature integration. Format tabel Markdown.
+          </div>
+        </section>
+
+        <!-- 2.6 Boundary Value & Edge Case -->
+        <section>
+          <h2>Boundary Value &amp; Edge Case Generation</h2>
+          <div class="prompt-box">
+            <span class="label">Prompt:</span>
+            Analisis field berikut dan buatkan boundary value analysis lengkap:<br><br>
+            - Field "Jumlah Transfer": tipe number, min Rp 10.000, max Rp 500.000.000<br>
+            - Field "Nomor Rekening": 10-16 digit angka<br>
+            - Field "Catatan": opsional, maks 100 karakter<br><br>
+            Untuk setiap field, identifikasi: min, min-1, min+1, max, max-1, max+1, typical value, empty, special characters, SQL injection, XSS payload.
+          </div>
+          <div class="tip-box fragment">
+            <strong>Tips:</strong> AI sangat baik untuk menghasilkan edge case yang mungkin terlewat oleh manusia, terutama untuk boundary values dan karakter spesial.
+          </div>
+        </section>
+
+        <!-- 2.7 Test Data Generation -->
+        <section>
+          <h2>Membuat Test Data dengan AI</h2>
+          <div class="prompt-box">
+            <span class="label">Prompt:</span>
+            Generate test data untuk pengujian fitur registrasi user dengan variasi berikut:<br><br>
+            - 5 data valid (nama Indonesia, email valid, nomor HP 08xx)<br>
+            - 5 data invalid (email salah format, HP kurang digit, nama dengan angka)<br>
+            - 3 data edge case (nama 1 karakter, nama 100 karakter, email dengan subdomain)<br>
+            - 2 data security (SQL injection di nama, XSS di field alamat)<br><br>
+            Format: JSON array yang bisa langsung dipakai di test automation.
+          </div>
+          <div class="fragment" style="font-size: 0.6em; color: #64748b;">AI bisa menghasilkan ratusan data test dalam hitungan detik &mdash; lengkap dengan variasi yang realistis.</div>
+        </section>
+
+        <!-- 2.8 Prompt Template: Test Case Generation -->
+        <section>
+          <h2>Prompt Template: Test Case Generation</h2>
+          <div class="prompt-box" style="font-size: 0.5em;">
+            <span class="label">Template Universal:</span>
+            <strong>Role:</strong> Kamu adalah Senior QA Engineer dengan keahlian di [domain].<br><br>
+            <strong>Context:</strong><br>
+            Aplikasi: [nama aplikasi]<br>
+            Fitur: [deskripsi fitur]<br>
+            User Story: [user story jika ada]<br>
+            Acceptance Criteria: [list AC]<br>
+            Tech Stack: [jika relevan]<br><br>
+            <strong>Task:</strong><br>
+            Buatkan test case komprehensif yang mencakup:<br>
+            1. Positive/happy path testing<br>
+            2. Negative testing<br>
+            3. Boundary value analysis<br>
+            4. Edge cases<br>
+            5. Security testing (jika applicable)<br>
+            6. Cross-browser/device (jika applicable)<br><br>
+            <strong>Format:</strong> Tabel dengan kolom: Test ID | Category | Scenario | Precondition | Steps | Expected Result | Priority (High/Medium/Low)
+          </div>
+        </section>
+
+        <!-- 2.9 Lab 1 -->
+        <section>
+          <span class="tag hands-on">Hands-on</span>
+          <h2>Lab 1: Test Case Generation dengan AI</h2>
+          <div class="card" style="font-size: 0.65em;">
+            <h4>Instruksi (30 menit)</h4>
+            <ol>
+              <li>Pilih salah satu fitur dari aplikasi yang Anda kerjakan sehari-hari</li>
+              <li>Tulis user story dan acceptance criteria-nya</li>
+              <li>Gunakan prompt template yang sudah dipelajari</li>
+              <li>Generate test case menggunakan ChatGPT atau Claude</li>
+              <li>Review hasilnya: apa yang bagus? Apa yang perlu ditambahkan?</li>
+              <li>Iterasi &mdash; perbaiki prompt dan generate ulang</li>
+            </ol>
+          </div>
+          <div class="tip-box">
+            <strong>Challenge:</strong> Coba generate test case untuk fitur yang berbeda minimal 3 kali. Bandingkan hasilnya dan catat pola prompt mana yang paling efektif.
+          </div>
+        </section>
+
+        <!-- 2.10 Tips & Common Mistakes -->
+        <section>
+          <h2>Tips &amp; Common Mistakes</h2>
+          <div class="two-col" style="font-size: 0.65em;">
+            <div class="card" style="border-left: 4px solid #16a34a;">
+              <h4 style="color: #16a34a;">Do's</h4>
+              <ul>
+                <li>Berikan konteks yang cukup</li>
+                <li>Spesifik tentang format output</li>
+                <li>Iterasi &mdash; jangan puas prompt pertama</li>
+                <li>Minta AI menjelaskan reasoning-nya</li>
+                <li>Gunakan contoh (few-shot prompting)</li>
+              </ul>
+            </div>
+            <div class="card" style="border-left: 4px solid #dc2626;">
+              <h4 style="color: #dc2626;">Don'ts</h4>
+              <ul>
+                <li>Prompt terlalu singkat / ambigu</li>
+                <li>Langsung copy-paste tanpa review</li>
+                <li>Mengabaikan konteks bisnis</li>
+                <li>Berharap AI tahu sistem internal Anda</li>
+                <li>Memasukkan data sensitif / production</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===================== SESI 3: Hands-on Test Planning & Test Case Design ===================== -->
+      <section>
+
+        <!-- 3.1 Cover -->
+        <section>
+          <span class="tag">Sesi 3</span>
+          <h2>Hands-on: Test Planning &amp; Test Case Design</h2>
+          <p>Praktik langsung menggunakan AI — tidak perlu coding</p>
+          <div class="tip-box" style="margin-top: 1em;">
+            <strong>Yang akan kita lakukan:</strong> Buka AI → tulis prompt → hasilkan test plan dan test cases untuk aplikasi nyata
+          </div>
+        </section>
+
+        <!-- 3.2 Kenali Dulu Aplikasinya -->
+        <section>
+          <h2>Kenali Aplikasi yang Akan Kita Test</h2>
+          <p style="font-size: 0.68em; margin-bottom: 0.5em;">Buka File Explorer → masuk ke folder hasil clone → buka file berikut:</p>
+          <div class="prompt-box" style="font-size: 0.65em; text-align: center; padding: 16px;">
+            <span class="label">Buka file ini di browser</span>
+            examples/sample-app/index.html
+          </div>
+          <p style="font-size: 0.58em; color: #64748b; margin-top: 0.4em;">Klik kanan file → <strong>Open with</strong> → Chrome / Firefox &nbsp;|&nbsp; Atau drag file ke browser</p>
+          <div class="two-col" style="margin-top: 0.8em;">
+            <div class="card">
+              <h4>Fitur yang tersedia</h4>
+              <ul>
+                <li>Login dengan username &amp; password</li>
+                <li>Tambah, lihat, hapus todo</li>
+                <li>Filter todo (semua / aktif / selesai)</li>
+                <li>Statistik jumlah todo</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Akun untuk login</h4>
+              <ul>
+                <li><strong>admin</strong> / admin123</li>
+                <li><strong>user1</strong> / password1</li>
+                <li><strong>tester</strong> / test123</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.6em;">
+            <strong>Eksplorasi 3 menit:</strong> Coba login, tambah todo, hapus, filter. Rasakan langsung sebagai pengguna.
+          </div>
+        </section>
+
+        <!-- 3.3 Langkah 1 — Buka AI -->
+        <section>
+          <span class="tag hands-on">Langkah 1</span>
+          <h2>Buka Tool AI Anda</h2>
+          <div class="two-col">
+            <div class="card" style="text-align: center;">
+              <h4>ChatGPT</h4>
+              <p>chat.openai.com</p>
+              <p style="color: #64748b; font-size: 0.65em;">Login dengan akun Google atau email</p>
+            </div>
+            <div class="card" style="text-align: center;">
+              <h4>Claude</h4>
+              <p>claude.ai</p>
+              <p style="color: #64748b; font-size: 0.65em;">Login dengan akun Google atau email</p>
+            </div>
+          </div>
+          <div class="tip-box" style="margin-top: 1em;">
+            <strong>Belum punya akun?</strong> Minta teman di sebelah untuk berbagi layar, atau minta akun demo dari fasilitator.
+          </div>
+          <p class="fragment" style="font-size: 0.65em; color: #64748b; margin-top: 0.8em;">Pastikan Anda sudah di halaman chat baru (New Chat / New Conversation)</p>
+        </section>
+
+        <!-- 3.4 Langkah 2 — Buat Test Plan -->
+        <section>
+          <span class="tag hands-on">Langkah 2</span>
+          <h2>Buat Test Plan dengan AI</h2>
+          <p style="font-size: 0.65em;">Copy prompt di bawah → paste ke ChatGPT/Claude → tekan Enter</p>
+          <div class="prompt-box">
+            <span class="label">Prompt — Copy &amp; Paste ini</span>
+            Kamu adalah Senior QA Engineer.<br><br>
+            Buatkan test plan untuk aplikasi Todo List berikut:<br><br>
+            Fitur:<br>
+            - Login dengan username dan password<br>
+            - Tambah, lihat, dan hapus item todo<br>
+            - Filter todo: Semua / Aktif / Selesai<br>
+            - Statistik jumlah todo yang aktif<br><br>
+            Sertakan: scope testing, jenis testing yang diperlukan,
+            entry &amp; exit criteria, dan risk assessment.
+          </div>
+          <div class="tip-box fragment">
+            <strong>Tunggu hasilnya</strong> — biasanya 10–20 detik. Baca sekilas, kita akan diskusikan bersama.
+          </div>
+        </section>
+
+        <!-- 3.5 Apa yang Perlu Diperhatikan dari Hasil AI -->
+        <section>
+          <h2>Review Hasil Test Plan AI</h2>
+          <p style="font-size: 0.65em;">Sambil membaca output, tanyakan pada diri sendiri:</p>
+          <div class="card" style="font-size: 0.68em; margin-top: 0.5em;">
+            <ol>
+              <li class="fragment"><strong>Scope</strong> — Apakah AI menyebut fitur yang kita punya? Ada yang terlewat?</li>
+              <li class="fragment"><strong>Jenis testing</strong> — Apakah disebutkan functional, regression, negative testing?</li>
+              <li class="fragment"><strong>Risk</strong> — Risk apa yang AI identifikasi? Apakah masuk akal?</li>
+              <li class="fragment"><strong>Yang tidak ada</strong> — AI tidak tahu sistem internal Anda. Aturan bisnis khusus perlu ditambahkan manual.</li>
+            </ol>
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.8em;">
+            <strong>Normal jika ada yang kurang.</strong> Itulah gunanya QA — review dan tambahkan konteks yang AI tidak tahu.
+          </div>
+        </section>
+
+        <!-- 3.6 Langkah 3 — Prompt Pertama Test Cases -->
+        <section>
+          <span class="tag hands-on">Langkah 3</span>
+          <h2>Generate Test Cases — Fitur Login</h2>
+          <p style="font-size: 0.65em;">Di chat yang <strong>sama</strong>, kirim prompt berikut:</p>
+          <div class="prompt-box">
+            <span class="label">Prompt — Copy &amp; Paste ini</span>
+            Buatkan test case untuk fitur login dengan requirement berikut:<br><br>
+            - Login menggunakan username dan password<br>
+            - Tampilkan pesan error jika username atau password salah<br>
+            - Ada 3 akun: admin/admin123, user1/password1, tester/test123<br><br>
+            Format tabel dengan kolom:<br>
+            TC ID | Judul | Precondition | Langkah-Langkah | Expected Result | Prioritas | Kategori
+          </div>
+          <p class="fragment" style="font-size: 0.6em; color: #64748b; margin-top: 0.6em;">Amati hasilnya. Berapa test case yang dihasilkan? Kategori apa saja?</p>
+        </section>
+
+        <!-- 3.7 Prompt Lebih Spesifik -->
+        <section>
+          <h2>Iterasi — Minta yang Lebih Lengkap</h2>
+          <p style="font-size: 0.65em;">Kirim lanjutan di chat yang sama:</p>
+          <div class="prompt-box">
+            <span class="label">Prompt Lanjutan</span>
+            Tambahkan test case untuk:<br>
+            1. Login dengan username kosong<br>
+            2. Login dengan password kosong<br>
+            3. Login dengan keduanya kosong<br>
+            4. Login dengan spasi saja di username<br>
+            5. Login dengan password yang benar tapi huruf kapital berbeda
+               (misalnya: ADMIN123 padahal harusnya admin123)<br><br>
+            Gunakan format tabel yang sama.
+          </div>
+          <div class="tip-box fragment">
+            <strong>Kenapa iterasi?</strong> Prompt pertama jarang sempurna. Kita pandu AI step by step seperti memberi brief ke junior QA.
+          </div>
+        </section>
+
+        <!-- 3.8 Bandingkan Dua Prompt -->
+        <section>
+          <h2>Pelajaran: Prompt Buruk vs Prompt Baik</h2>
+          <div class="two-col" style="font-size: 0.62em;">
+            <div class="card" style="border-left: 4px solid #dc2626;">
+              <h4 style="color: #dc2626;">Prompt Buruk</h4>
+              <p style="font-family: monospace; background: #fef2f2; padding: 8px; border-radius: 4px; margin-top: 6px;">
+                "Buatkan test case untuk login"
+              </p>
+              <ul style="margin-top: 8px;">
+                <li>Output generik, bisa untuk app apa saja</li>
+                <li>Tidak ada format yang jelas</li>
+                <li>Sering melewatkan edge case</li>
+              </ul>
+            </div>
+            <div class="card" style="border-left: 4px solid #16a34a;">
+              <h4 style="color: #16a34a;">Prompt Baik</h4>
+              <p style="font-family: monospace; background: #f0fdf4; padding: 8px; border-radius: 4px; margin-top: 6px;">
+                "Kamu adalah Senior QA. Buatkan test case login dengan requirement [spesifik], format tabel, kategori positive/negative/edge case."
+              </p>
+              <ul style="margin-top: 8px;">
+                <li>Output relevan dengan konteks kita</li>
+                <li>Format siap pakai</li>
+                <li>Mencakup semua kategori</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.8em;">
+            <strong>Rumus:</strong> Role + Konteks + Instruksi spesifik + Format output = Hasil yang jauh lebih baik
+          </div>
+        </section>
+
+        <!-- 3.9 Langkah 4 — Test Cases untuk Fitur Todo -->
+        <section>
+          <span class="tag hands-on">Langkah 4</span>
+          <h2>Generate Test Cases — Fitur Todo List</h2>
+          <p style="font-size: 0.65em;">Buka chat baru, lalu paste prompt berikut:</p>
+          <div class="prompt-box" style="font-size: 0.46em;">
+            <span class="label">Prompt — Copy &amp; Paste ini</span>
+            Kamu adalah Senior QA Engineer dengan pengalaman 10 tahun.<br><br>
+            Buatkan test cases komprehensif untuk fitur Todo List:<br><br>
+            Requirement:<br>
+            - User yang sudah login dapat menambah item todo (teks bebas)<br>
+            - Setiap todo bisa ditandai selesai (centang) atau kembali ke aktif<br>
+            - Setiap todo bisa dihapus<br>
+            - Filter tersedia: Semua | Aktif | Selesai<br>
+            - Statistik menampilkan jumlah item yang masih aktif<br><br>
+            Buat test cases dengan kategori:<br>
+            1. Happy Path (skenario normal yang berhasil)<br>
+            2. Negative (input salah, kondisi error)<br>
+            3. Edge Case (batas ekstrem, kondisi tidak biasa)<br><br>
+            Format tabel:<br>
+            TC ID | Judul | Precondition | Langkah-Langkah | Expected Result | Prioritas
+          </div>
+        </section>
+
+        <!-- 3.10 Review Output Todo -->
+        <section>
+          <h2>Review Bersama: Apa yang AI Buat?</h2>
+          <p style="font-size: 0.65em;">Baca hasil dari AI. Temukan:</p>
+          <div class="two-col" style="font-size: 0.65em; margin-top: 0.5em;">
+            <div class="card" style="border-left: 4px solid #4f46e5;">
+              <h4>Cari yang AI sudah tangkap</h4>
+              <ul>
+                <li>Tambah todo normal</li>
+                <li>Input kosong</li>
+                <li>Hapus todo</li>
+                <li>Filter bekerja</li>
+              </ul>
+            </div>
+            <div class="card" style="border-left: 4px solid #f59e0b;">
+              <h4>Cari yang AI mungkin lewati</h4>
+              <ul>
+                <li>Input hanya spasi</li>
+                <li>Todo sangat panjang (1000+ karakter)</li>
+                <li>Statistik saat filter aktif</li>
+                <li>Karakter khusus: &lt;script&gt;, emoji</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.8em;">
+            <strong>Diskusi:</strong> Berapa persen output AI yang bisa langsung dipakai? Apa yang perlu ditambahkan?
+          </div>
+        </section>
+
+        <!-- 3.11 Langkah 5 — Minta AI Cek Ulang -->
+        <section>
+          <span class="tag hands-on">Langkah 5</span>
+          <h2>Minta AI Temukan yang Terlewat</h2>
+          <p style="font-size: 0.65em;">Di chat yang sama, kirim prompt ini:</p>
+          <div class="prompt-box">
+            <span class="label">Prompt Lanjutan</span>
+            Dari test cases yang sudah dibuat, apa saja edge case dan
+            skenario keamanan yang mungkin terlewat?<br><br>
+            Fokus pada:<br>
+            1. Input ekstrem (sangat panjang, karakter khusus)<br>
+            2. Kondisi batas (todo pertama, todo terakhir, tidak ada todo)<br>
+            3. Konsistensi data (statistik, filter)<br>
+            4. Keamanan sederhana (karakter HTML, script injection)
+          </div>
+          <p class="fragment" style="font-size: 0.6em; color: #64748b; margin-top: 0.6em;">Teknik ini disebut "self-review prompt" — minta AI mengkritik outputnya sendiri.</p>
+        </section>
+
+        <!-- 3.12 Langkah 6 — Export ke Format Tabel -->
+        <section>
+          <span class="tag hands-on">Langkah 6</span>
+          <h2>Export Test Cases ke Format Siap Pakai</h2>
+          <p style="font-size: 0.65em;">Kirim prompt ini untuk mendapatkan format yang bisa langsung di-copy ke Excel/Google Sheets:</p>
+          <div class="prompt-box">
+            <span class="label">Prompt Export</span>
+            Gabungkan semua test cases dari sesi ini menjadi satu tabel.<br>
+            Format: TC ID | Fitur | Judul | Precondition | Langkah-Langkah | Expected Result | Prioritas | Kategori<br><br>
+            Urutkan berdasarkan Prioritas (High dulu, lalu Medium, lalu Low).<br>
+            Gunakan format Markdown tabel.
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.8em;">
+            <strong>Cara pakai:</strong> Copy tabel dari AI → paste ke Google Sheets → Sheets otomatis mengenali formatnya sebagai tabel.
+          </div>
+        </section>
+
+        <!-- 3.13 Diskusi Kelompok -->
+        <section>
+          <span class="tag">Diskusi</span>
+          <h2>Refleksi Bersama (10 menit)</h2>
+          <div class="card" style="font-size: 0.68em;">
+            <ol>
+              <li class="fragment"><strong>Apa test case penting yang AI lewatkan?</strong><br>
+                <span style="color: #64748b;">Biasanya: aturan bisnis spesifik, konteks domain, pengalaman user nyata</span></li>
+              <li class="fragment"><strong>Berapa persen output yang langsung bisa dipakai?</strong><br>
+                <span style="color: #64748b;">Biasanya 50–70%. Sisanya perlu disesuaikan dengan konteks Anda.</span></li>
+              <li class="fragment"><strong>Mana yang lebih efisien: tulis manual atau refine output AI?</strong><br>
+                <span style="color: #64748b;">AI unggul di cakupan lebar. QA unggul di kedalaman konteks.</span></li>
+            </ol>
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.8em;">
+            <strong>Pesan utama:</strong> AI adalah QA junior yang sangat produktif — perlu diarahkan dan di-review, bukan diikuti buta.
+          </div>
+        </section>
+
+        <!-- 3.14 Checklist Selesai -->
+        <section>
+          <h2>Checklist Sesi 3</h2>
+          <div class="card" style="font-size: 0.7em; text-align: left;">
+            <ul style="list-style: none; padding: 0;">
+              <li class="fragment">☑ Saya bisa membuka aplikasi sample dan menjelajahinya</li>
+              <li class="fragment">☑ Saya bisa menggunakan AI untuk generate test plan</li>
+              <li class="fragment">☑ Saya bisa menulis prompt yang menghasilkan test case dengan format tabel</li>
+              <li class="fragment">☑ Saya bisa melakukan iterasi prompt untuk memperlengkap coverage</li>
+              <li class="fragment">☑ Saya tahu cara mereview output AI dan menemukan yang terlewat</li>
+              <li class="fragment">☑ Saya bisa export hasil ke format yang siap dipakai</li>
+            </ul>
+          </div>
+          <div class="tip-box fragment" style="margin-top: 0.8em;">
+            <strong>Setelah makan siang:</strong> Sesi 4 akan membahas AI untuk workflow QA sehari-hari — bug report, root cause analysis, dan lebih banyak lagi.
+          </div>
+        </section>
+
+      </section>
+
+      <!-- ===================== SESI 4: AI Tools untuk QA Workflow ===================== -->
+      <section>
+        <!-- 4.1 Cover -->
+        <section>
+          <span class="tag">Sesi 4</span>
+          <h2>AI Tools untuk QA Workflow</h2>
+          <p>60 menit</p>
+        </section>
+
+        <!-- 4.2 Overview AI Tools Ecosystem -->
+        <section>
+          <h2>AI Tools Ecosystem untuk QA</h2>
+          <div class="two-col" style="font-size: 0.6em;">
+            <div class="card">
+              <h4>Chat-based AI</h4>
+              <ul>
+                <li><strong>ChatGPT</strong> &mdash; serbaguna, browsing</li>
+                <li><strong>Claude</strong> &mdash; analisis dokumen panjang</li>
+                <li><strong>Gemini</strong> &mdash; integrasi Google</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>IDE-integrated AI</h4>
+              <ul>
+                <li><strong>GitHub Copilot</strong> &mdash; autocomplete di IDE</li>
+                <li><strong>Cursor</strong> &mdash; AI-native editor</li>
+                <li><strong>Claude Code</strong> &mdash; agentic CLI</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Specialized QA Tools</h4>
+              <ul>
+                <li><strong>Testim</strong> &mdash; AI test maintenance</li>
+                <li><strong>Mabl</strong> &mdash; auto-healing tests</li>
+                <li><strong>Katalon</strong> &mdash; AI-assisted recording</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Code Analysis</h4>
+              <ul>
+                <li><strong>SonarQube + AI</strong> &mdash; code quality</li>
+                <li><strong>Snyk</strong> &mdash; security scanning</li>
+                <li><strong>Codacy</strong> &mdash; automated review</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4.3 GitHub Copilot for Testing -->
+        <section>
+          <h2>GitHub Copilot for Testing</h2>
+          <ul style="font-size: 0.65em;">
+            <li class="fragment"><strong>Inline suggestion:</strong> mulai tulis <code>test('should...</code> dan Copilot melengkapi</li>
+            <li class="fragment"><strong>Copilot Chat:</strong> tanya langsung di IDE tentang strategi testing</li>
+            <li class="fragment"><strong>Generate dari komentar:</strong> tulis komentar <code>// test: user cannot login with expired password</code></li>
+            <li class="fragment"><strong>/tests command:</strong> generate test untuk file yang sedang dibuka</li>
+          </ul>
+          <div class="tip-box fragment">
+            <strong>Pro Tip:</strong> Buka file source code dan file test berdampingan di IDE. Copilot akan menggunakan konteks dari keduanya untuk suggestion yang lebih baik.
+          </div>
+        </section>
+
+        <!-- 4.4 Claude Code & Cursor -->
+        <section>
+          <h2>Claude Code &amp; Cursor untuk QA</h2>
+          <div class="two-col">
+            <div class="card" style="font-size: 0.6em;">
+              <h4>Claude Code (CLI)</h4>
+              <ul>
+                <li>Bisa membaca seluruh project</li>
+                <li>Generate test suite lengkap</li>
+                <li>Refactor kode secara agentic</li>
+                <li>Jalankan test &amp; fix error otomatis</li>
+              </ul>
+              <div class="prompt-box" style="font-size: 0.85em; margin-top: 10px;">
+                <span class="label">Contoh:</span>
+                $ claude "buatkan integration test untuk semua endpoint di folder /api"
+              </div>
+            </div>
+            <div class="card" style="font-size: 0.6em;">
+              <h4>Cursor IDE</h4>
+              <ul>
+                <li>AI-native code editor</li>
+                <li>Cmd+K: generate/edit kode inline</li>
+                <li>Chat yang paham konteks project</li>
+                <li>Multi-file edit sekaligus</li>
+              </ul>
+              <div class="prompt-box" style="font-size: 0.85em; margin-top: 10px;">
+                <span class="label">Contoh:</span>
+                Cmd+K &rarr; "add error handling and retry logic to this test"
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4.5 AI untuk Bug Reporting -->
+        <section>
+          <h2>AI untuk Bug Reporting</h2>
+          <div class="prompt-box" style="font-size: 0.48em;">
+            <span class="label">Prompt:</span>
+            Saya menemukan bug berikut. Bantu saya tulis bug report yang profesional dan lengkap:<br><br>
+            <strong>Apa yang terjadi:</strong> Di halaman checkout, ketika user klik "Bayar Sekarang" dua kali cepat, order dibuat duplikat. Saldo terpotong 2x tapi barang hanya dikirim 1.<br><br>
+            <strong>Environment:</strong> Chrome 120, Android 14, jaringan 4G lambat<br><br>
+            Buatkan bug report dengan format: Title, Severity, Priority, Environment, Precondition, Steps to Reproduce, Actual Result, Expected Result, Evidence (placeholder), Additional Notes.
+          </div>
+          <div class="tip-box fragment">
+            <strong>Bonus:</strong> Minta AI juga menyarankan root cause analysis dan potensi impacted area untuk membantu developer.
+          </div>
+        </section>
+
+        <!-- 4.6 AI untuk API Testing -->
+        <section>
+          <h2>AI untuk API Testing</h2>
+          <div class="prompt-box" style="font-size: 0.48em;">
+            <span class="label">Prompt:</span>
+            Berdasarkan OpenAPI spec berikut, buatkan Postman collection (JSON) dengan test script untuk setiap endpoint:<br><br>
+            POST /api/v1/orders<br>
+            - Body: { "product_id": string, "quantity": number, "address_id": string }<br>
+            - Response 201: { "order_id": string, "status": "created", "total": number }<br>
+            - Response 400: { "error": string, "details": array }<br>
+            - Response 401: unauthorized<br><br>
+            Sertakan test untuk: status code validation, response schema validation, required field missing, invalid data type, dan authorization check.
+          </div>
+          <p class="fragment" style="font-size: 0.6em;">AI juga bisa generate: contract testing, load test script (k6/JMeter), dan mock server.</p>
+        </section>
+
+        <!-- 4.7 AI untuk Performance Testing -->
+        <section>
+          <h2>AI untuk Performance Testing Insights</h2>
+          <div class="prompt-box" style="font-size: 0.48em;">
+            <span class="label">Prompt:</span>
+            Analisis hasil load test berikut dan berikan insights:<br><br>
+            - Endpoint: POST /api/checkout<br>
+            - Virtual Users: 500 concurrent<br>
+            - Duration: 10 menit<br>
+            - Avg Response Time: 2.3s (target: &lt;1s)<br>
+            - p95: 8.7s, p99: 15.2s<br>
+            - Error Rate: 12% (mostly 503 Service Unavailable)<br>
+            - Throughput: 45 req/s<br><br>
+            Identifikasi: bottleneck potensial, severity assessment, dan rekomendasi perbaikan.
+          </div>
+          <div class="tip-box fragment">
+            <strong>Tips:</strong> AI sangat baik untuk menginterpretasi data performa dan memberikan rekomendasi, tapi selalu validasi dengan tim engineering.
+          </div>
+        </section>
+
+        <!-- 4.8 Lab 3 -->
+        <section>
+          <span class="tag hands-on">Hands-on</span>
+          <h2>Lab 3: Eksplorasi AI Tools</h2>
+          <div class="card" style="font-size: 0.65em;">
+            <h4>Instruksi (15 menit)</h4>
+            <ol>
+              <li>Pilih salah satu skenario:
+                <ul style="font-size: 0.9em;">
+                  <li>a) Tulis bug report menggunakan AI</li>
+                  <li>b) Generate API test dari dokumentasi API</li>
+                  <li>c) Minta AI analisis test result / log</li>
+                </ul>
+              </li>
+              <li>Gunakan AI tool pilihan Anda (ChatGPT / Claude)</li>
+              <li>Evaluasi kualitas output dan share dengan kelompok</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 4.9 Tool Comparison Table -->
+        <section>
+          <h2>Perbandingan AI Tools untuk QA</h2>
+          <table class="comparison-table" style="font-size: 0.5em;">
+            <thead>
+              <tr><th>Tool</th><th>Harga</th><th>Kekuatan Utama</th><th>Keterbatasan</th><th>Rating QA</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ChatGPT Plus</td><td>$20/bln</td><td>Serbaguna, browsing, plugins</td><td>Konteks terbatas, tidak di IDE</td><td>4/5</td></tr>
+              <tr><td>Claude Pro</td><td>$20/bln</td><td>Konteks 200K, analisis detail</td><td>Tidak ada plugin</td><td>4/5</td></tr>
+              <tr><td>GitHub Copilot</td><td>$10/bln</td><td>Inline di IDE, multi-model</td><td>Butuh konteks di IDE</td><td>4.5/5</td></tr>
+              <tr><td>Cursor Pro</td><td>$20/bln</td><td>AI-native IDE, multi-file</td><td>Learning curve baru</td><td>4.5/5</td></tr>
+              <tr><td>Claude Code</td><td>Usage-based</td><td>Agentic, full project aware</td><td>CLI only, biaya variabel</td><td>4.5/5</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.55em; color: #64748b; margin-top: 16px;">Rekomendasi: kombinasikan chat-based AI + IDE-integrated AI untuk workflow optimal.</p>
+        </section>
+      </section>
+
+      <!-- ===================== SESI 5: Best Practices & Wrap-up ===================== -->
+      <section>
+        <!-- 5.1 Cover -->
+        <section>
+          <span class="tag">Sesi 5</span>
+          <h2>Best Practices &amp; Wrap-up</h2>
+          <p>30 menit</p>
+        </section>
+
+        <!-- 5.2 Top 10 Prompt Engineering Tips -->
+        <section>
+          <h2>Top 10 Prompt Engineering Tips untuk QA</h2>
+          <ol style="font-size: 0.58em; text-align: left;">
+            <li class="fragment"><strong>Berikan Role</strong> &mdash; "Kamu adalah Senior QA Engineer..."</li>
+            <li class="fragment"><strong>Sertakan Konteks</strong> &mdash; jelaskan aplikasi, fitur, tech stack</li>
+            <li class="fragment"><strong>Tentukan Format Output</strong> &mdash; tabel, JSON, Gherkin, kode</li>
+            <li class="fragment"><strong>Gunakan Few-Shot</strong> &mdash; berikan contoh output yang diharapkan</li>
+            <li class="fragment"><strong>Chain of Thought</strong> &mdash; "Jelaskan reasoning langkah demi langkah"</li>
+            <li class="fragment"><strong>Iterasi</strong> &mdash; perbaiki prompt berdasarkan output sebelumnya</li>
+            <li class="fragment"><strong>Batasi Scope</strong> &mdash; satu prompt untuk satu tugas spesifik</li>
+            <li class="fragment"><strong>Minta Validasi</strong> &mdash; "Apakah ada test case yang terlewat?"</li>
+            <li class="fragment"><strong>Gunakan Constraint</strong> &mdash; "Maksimal 20 test case, prioritas High/Medium/Low"</li>
+            <li class="fragment"><strong>Simpan Template</strong> &mdash; buat prompt library untuk tim</li>
+          </ol>
+        </section>
+
+        <!-- 5.3 Limitasi AI -->
+        <section>
+          <h2>Kapan TIDAK Menggunakan AI</h2>
+          <div class="two-col" style="font-size: 0.65em;">
+            <div class="card" style="border-left: 4px solid #dc2626;">
+              <h4 style="color: #dc2626;">Jangan Andalkan AI Untuk</h4>
+              <ul>
+                <li>Keputusan go/no-go release</li>
+                <li>Testing yang butuh domain expertise mendalam</li>
+                <li>Exploratory testing kreatif</li>
+                <li>Validasi requirement bisnis</li>
+                <li>Testing dengan data production sensitif</li>
+              </ul>
+            </div>
+            <div class="card" style="border-left: 4px solid #f59e0b;">
+              <h4 style="color: #f59e0b;">Hati-hati Dengan</h4>
+              <ul>
+                <li><strong>Hallucination</strong> &mdash; AI bisa "mengarang"</li>
+                <li><strong>Outdated info</strong> &mdash; API/library versi lama</li>
+                <li><strong>Over-confidence</strong> &mdash; output terlihat meyakinkan tapi salah</li>
+                <li><strong>Bias</strong> &mdash; cenderung happy path</li>
+                <li><strong>Context loss</strong> &mdash; percakapan panjang</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5.4 Security & Privacy -->
+        <section>
+          <h2>Security &amp; Privacy Considerations</h2>
+          <ul style="font-size: 0.65em;">
+            <li class="fragment"><strong>Jangan pernah</strong> masukkan data production / PII ke AI publik</li>
+            <li class="fragment"><strong>Jangan pernah</strong> share API key, password, atau credential</li>
+            <li class="fragment"><strong>Gunakan</strong> data dummy / anonymized untuk prompt</li>
+            <li class="fragment"><strong>Cek kebijakan</strong> perusahaan tentang penggunaan AI</li>
+            <li class="fragment"><strong>Pertimbangkan</strong> self-hosted LLM untuk data sensitif</li>
+            <li class="fragment"><strong>Review output</strong> AI sebelum commit &mdash; pastikan tidak ada leaked info</li>
+          </ul>
+          <div class="tip-box fragment">
+            <strong>Aturan emas:</strong> Jika Anda tidak akan paste data tersebut di chat publik, jangan masukkan ke AI.
+          </div>
+        </section>
+
+        <!-- 5.5 Roadmap Belajar -->
+        <section>
+          <h2>Roadmap Belajar Mandiri</h2>
+          <div class="two-col" style="font-size: 0.6em;">
+            <div class="card">
+              <h4>Minggu 1-2: Fondasi</h4>
+              <ul>
+                <li>Latih prompt engineering setiap hari</li>
+                <li>Buat prompt template untuk tugas rutin</li>
+                <li>Coba 2-3 AI tools berbeda</li>
+              </ul>
+              <h4 style="margin-top: 16px;">Minggu 3-4: Integrasi</h4>
+              <ul>
+                <li>Terapkan AI di workflow harian</li>
+                <li>Setup GitHub Copilot / Cursor</li>
+                <li>Generate test suite untuk 1 fitur nyata</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Bulan 2: Pendalaman</h4>
+              <ul>
+                <li>Buat prompt library tim</li>
+                <li>Eksplorasi AI untuk CI/CD integration</li>
+                <li>Eksperimen dengan AI code review</li>
+              </ul>
+              <h4 style="margin-top: 16px;">Bulan 3+: Mastery</h4>
+              <ul>
+                <li>Ajarkan ke tim lain</li>
+                <li>Ukur produktivitas improvement</li>
+                <li>Kontribusi ke knowledge base</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5.6 Resources -->
+        <section>
+          <h2>Resources &amp; Links</h2>
+          <div class="card" style="font-size: 0.6em; text-align: left;">
+            <h4>AI Tools</h4>
+            <ul>
+              <li><a href="https://chat.openai.com" target="_blank">ChatGPT</a> &mdash; chat.openai.com</li>
+              <li><a href="https://claude.ai" target="_blank">Claude</a> &mdash; claude.ai</li>
+              <li><a href="https://github.com/features/copilot" target="_blank">GitHub Copilot</a> &mdash; github.com/features/copilot</li>
+              <li><a href="https://cursor.com" target="_blank">Cursor</a> &mdash; cursor.com</li>
+            </ul>
+            <h4 style="margin-top: 12px;">Belajar Prompt Engineering</h4>
+            <ul>
+              <li><a href="https://www.promptingguide.ai" target="_blank">Prompting Guide</a> &mdash; promptingguide.ai</li>
+              <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering" target="_blank">Anthropic Prompt Engineering Guide</a></li>
+              <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank">OpenAI Prompt Engineering Guide</a></li>
+            </ul>
+            <h4 style="margin-top: 12px;">Test Automation</h4>
+            <ul>
+              <li><a href="https://playwright.dev" target="_blank">Playwright Docs</a> &mdash; playwright.dev</li>
+              <li><a href="https://www.cypress.io" target="_blank">Cypress Docs</a> &mdash; cypress.io</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 5.7 Thank You -->
+        <section class="slide-title">
+          <div class="emoji-big"><i class="fa-solid fa-award"></i></div>
+          <h1>Terima Kasih!</h1>
+          <h3>Semoga workshop ini bermanfaat untuk perjalanan QA Anda</h3>
+          <p style="margin-top: 2em; font-size: 0.7em;">Sesi Q&amp;A &mdash; silakan bertanya!</p>
+          <p style="font-size: 0.55em; color: #94a3b8; margin-top: 1em;">Ingat: AI adalah <span class="highlight">pair tester</span> terbaik Anda. Mulai gunakan hari ini!</p>
+        </section>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'fade',
+      transitionSpeed: 'fast',
+      center: true,
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      plugins: [RevealNotes, RevealHighlight]
+    });
+  </script>
+</body>
+</html>

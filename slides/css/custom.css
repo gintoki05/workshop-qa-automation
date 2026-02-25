@@ -1,0 +1,302 @@
+:root {
+  --primary: #4f46e5;
+  --primary-light: #818cf8;
+  --accent: #f59e0b;
+}
+
+/* ---- Reset yang tidak konflik dengan Reveal.js ---- */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Base font ---- */
+.reveal {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 32px !important;
+  line-height: 1.35;
+}
+
+/* ---- Headings ---- */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  text-transform: none !important;
+  letter-spacing: normal;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.reveal h1 {
+  font-size: 1.7em !important;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.reveal h2 {
+  font-size: 1.18em !important;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5em;
+}
+
+.reveal h3 {
+  font-size: 0.9em !important;
+  font-weight: 500;
+  color: #475569;
+}
+
+.reveal h4 {
+  font-size: 0.8em !important;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 6px 0;
+}
+
+.reveal p {
+  font-size: 0.74em;
+  margin: 0.3em 0;
+  line-height: 1.5;
+}
+
+/* ---- Title slide ---- */
+.reveal .slide-title h1 {
+  font-size: 1.6em !important;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.reveal .slide-title h3 {
+  font-size: 0.78em !important;
+  color: #64748b;
+  font-weight: 400;
+  margin-top: 0.3em;
+}
+
+/* ---- Icon ---- */
+.reveal .emoji-big {
+  font-size: 2em;
+  margin-bottom: 0.2em;
+  color: var(--primary);
+  display: block;
+}
+
+.reveal .emoji-big .fa-lightbulb,
+.reveal .emoji-big .fa-award {
+  color: var(--accent);
+}
+
+/* ---- Prompt box ---- */
+.reveal .prompt-box {
+  background: #0f172a;
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: left;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.5em;
+  line-height: 1.55;
+  margin: 8px 0;
+  border-left: 3px solid var(--accent);
+}
+
+.reveal .prompt-box .label {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.95em;
+  display: block;
+  margin-bottom: 5px;
+  font-family: 'Segoe UI', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Two-column layout ---- */
+.reveal .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: left;
+}
+
+/* ---- Card ---- */
+.reveal .card {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+.reveal .card h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.76em;
+}
+
+.reveal .card p {
+  font-size: 0.68em;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.reveal .card ul,
+.reveal .card ol {
+  margin: 0;
+  padding-left: 0;
+}
+
+.reveal .card ul li,
+.reveal .card ol li {
+  font-size: 0.68em;
+  margin: 0.2em 0;
+}
+
+/* ---- Lists ---- */
+.reveal ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.25em 0;
+}
+
+.reveal ul li {
+  font-size: 0.74em;
+  margin: 0.2em 0;
+  line-height: 1.4;
+}
+
+.reveal ul li::before {
+  content: '→ ';
+  color: var(--primary-light);
+  font-weight: bold;
+}
+
+/* Override untuk ul dalam card agar tidak double ::before */
+.reveal .card ul li::before {
+  content: '→ ';
+  color: var(--primary-light);
+}
+
+.reveal ol {
+  padding-left: 1.3em;
+  margin: 0.25em 0;
+}
+
+.reveal ol li {
+  font-size: 0.74em;
+  margin: 0.2em 0;
+  line-height: 1.4;
+}
+
+/* ---- Tag badge ---- */
+.reveal .tag {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.52em;
+  font-weight: 600;
+  margin: 0 4px;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+
+.reveal .tag.hands-on { background: #16a34a; }
+.reveal .tag.demo     { background: #dc2626; }
+
+/* ---- Highlight ---- */
+.reveal .highlight {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---- Comparison table ---- */
+.reveal .comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.58em;
+  margin-top: 0.5em;
+}
+
+.reveal .comparison-table th {
+  background: var(--primary);
+  color: white;
+  padding: 7px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.reveal .comparison-table td {
+  padding: 5px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.reveal .comparison-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* ---- Agenda item ---- */
+.reveal .agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 5px 0;
+  font-size: 0.66em;
+  color: #334155;
+}
+
+.reveal .agenda-item .time {
+  background: var(--primary);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  min-width: 100px;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 0.88em;
+}
+
+.reveal .agenda-item .break-time {
+  background: #94a3b8;
+}
+
+/* ---- Tip box ---- */
+.reveal .tip-box {
+  background: #fffbeb;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 0.62em;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.reveal .tip-box strong {
+  color: #92400e;
+}
+
+/* ---- Code blocks ---- */
+.reveal pre {
+  margin: 8px 0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.reveal pre code {
+  font-size: 0.54em !important;
+  line-height: 1.45;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+/* ---- Slide number ---- */
+.reveal .slide-number {
+  font-size: 14px;
+  background: rgba(0,0,0,0.3);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
