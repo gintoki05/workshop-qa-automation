@@ -12,8 +12,8 @@ test.describe("Playground QA - Login", () => {
 
   test("should show error when username is empty", async ({ page }) => {
     await page.goto("https://www.saucedemo.com/");
-    await page.getByTestId("password").fill("secret_sauce");
+    await page.locator('[data-test="password"]').fill("secret_sauce");
     await page.getByRole("button", { name: "Login" }).click();
-    await expect(page.getByTestId("error")).toContainText("Username is required");
+    await expect(page.locator('[data-test="error"]')).toContainText("Username is required");
   });
 });

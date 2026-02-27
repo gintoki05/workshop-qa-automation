@@ -1,92 +1,81 @@
 # Tutorial Playground Workshop QA
 
-Panduan ini dibuat agar peserta bisa langsung praktik Playwright dalam 30-45 menit.
+Panduan ini menyambungkan output Sesi 3 (test plan dan test case) ke automation Playwright yang runnable.
 
 ## Tujuan
 
-- Memahami alur QA: prompt -> test scenario -> eksekusi -> catatan hasil.
-- Mencoba automation Playwright sederhana tanpa mengganggu materi utama.
+- Peserta mengikuti alur end-to-end: Plan -> Case -> Script -> Run -> Improve.
+- Output akhir berupa file automation nyata di folder `playground`.
 
 ## Persiapan
 
 1. Pastikan berada di root project `qa`.
-2. Buka folder `playground`.
-3. Siapkan tool AI (ChatGPT/Claude/Gemini) untuk latihan prompt.
+2. Pastikan file dari Sesi 3 sudah ada:
+- `playground/prompts/login-scenario.md`
+- `playground/notes/prompt-review.md`
+- `playground/notes/session-1.md`
+3. Gunakan Codex atau Google Antigravity IDE.
 4. Baca `playground/automation/PLAYWRIGHT-BEST-PRACTICES.md`.
+5. Install Playwright:
 
-## Langkah 1: Buat Prompt Test Scenario
+```bash
+npm i -D @playwright/test
+npx playwright install
+```
 
-1. Buat file baru di `playground/prompts`, contoh: `login-scenario.md`.
-2. Isi dengan prompt berikut:
+## Langkah 1: Pilih 3 Test Case Prioritas
+
+1. Ambil test case dari output Sesi 3.
+2. Pilih 3 skenario prioritas High (disarankan: 1 login positif, 1 login negatif, 1 todo flow).
+3. Simpan ke `playground/notes/selected-testcases.md` dengan format:
 
 ```md
-Kamu adalah Senior QA Engineer.
-Buatkan test scenario untuk fitur login dengan cakupan:
-- Positive
-- Negative
-- Boundary
-- Security
-
-Format output:
-ID | Category | Scenario | Expected Result | Priority
+TC ID | Scenario | Priority | Reason to Automate
 ```
 
-3. Jalankan prompt di AI tool pilihan.
-4. Simpan hasil output AI ke file yang sama (`login-scenario.md`).
+## Langkah 2: Konversi ke Script Playwright
 
-## Langkah 2: Validasi Hasil Prompt (Black-box mindset)
+1. Buka `playground/automation/playground-example.spec.js`.
+2. Minta AI mengonversi 3 test case ke Playwright test.
+3. Tempel hasil ke file tersebut.
 
-Checklist validasi cepat:
-
-- Apakah ada skenario username/password kosong?
-- Apakah ada invalid credential?
-- Apakah ada case SQL Injection/XSS?
-- Apakah expected result jelas dan terukur?
-- Apakah priority sudah realistis?
-
-Simpan temuan di `playground/notes/prompt-review.md`.
-
-## Langkah 3: Coba Automation Playwright
-
-1. Buka file `playground/automation/playground-example.spec.js`.
-2. Ganti test placeholder sesuai skenario yang sudah dibuat.
-3. Fokus latihan:
-- Penamaan test harus jelas.
+Checklist implementasi:
 - Satu test untuk satu perilaku.
-- Gunakan locator semantik (`getByRole`, `getByTestId`).
-- Hindari `waitForTimeout`.
+- Gunakan locator stabil (`getByRole`, `getByLabel`, atau `data-test`).
+- Gunakan assertion web-first.
+- Jangan pakai `waitForTimeout`.
 
-Contoh isi minimal:
+## Langkah 3: Jalankan Automation
 
-```js
-import { test, expect } from "@playwright/test";
+Jalankan:
 
-test("should show error when username is empty", async ({ page }) => {
-  await page.goto("https://www.saucedemo.com/");
-  await page.getByTestId("password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await expect(page.getByTestId("error")).toContainText("Username is required");
-});
+```bash
+npx playwright test playground/automation/playground-example.spec.js
 ```
 
-## Langkah 4: Catat Hasil Eksperimen
+Jika perlu lihat report:
 
-Buat file `playground/notes/session-1.md` berisi:
+```bash
+npx playwright show-report
+```
 
-- Prompt yang paling efektif
-- 3 test scenario terbaik
-- 1 hal yang masih membingungkan
-- 1 action item untuk perbaikan
+## Langkah 4: Catat Hasil Run
 
-## Output Akhir yang Diharapkan
+Buat `playground/notes/automation-result.md` berisi:
 
-- `prompts/login-scenario.md`
-- `notes/prompt-review.md`
-- `automation/playground-example.spec.js` (format Playwright)
-- `notes/session-1.md`
+- Daftar test yang pass.
+- Daftar test yang fail.
+- Root cause singkat untuk test yang fail.
+- Fix plan (aksi perbaikan berikutnya).
 
-## Tips Fasilitator
+## Output Akhir yang Wajib Ada
 
-- Tegaskan bahwa automation adalah bagian dari QA, bukan keseluruhan QA.
-- Minta peserta membandingkan output AI sebelum vs sesudah prompt diperjelas.
-- Diskusikan gap: test yang belum muncul dari AI tapi penting secara bisnis.
+- `playground/notes/selected-testcases.md`
+- `playground/automation/playground-example.spec.js`
+- `playground/notes/automation-result.md`
+
+## Kriteria Sukses Sesi
+
+- Peserta tidak berhenti di test plan.
+- Peserta menghasilkan minimal 1 file Playwright runnable.
+- Peserta bisa menjelaskan hubungan antara test case Sesi 3 dan script automation yang dibuat.

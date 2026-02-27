@@ -77,13 +77,15 @@ cd Tutor
 npm install
 ```
 
-### 3. Jalankan Sample App
+### 3. Jalankan Materi Workshop
 
 ```bash
 npm start
 ```
 
-Buka browser ke `http://localhost:3000`. Anda akan melihat sample app untuk latihan testing.
+Buka browser ke `http://localhost:4000`. Anda akan melihat materi workshop (slides) untuk sesi kelas.
+
+Untuk latihan login sample app, buka `examples/sample-app/index.html` di browser.
 
 **Kredensial login sample app:**
 
@@ -97,7 +99,9 @@ Buka browser ke `http://localhost:3000`. Anda akan melihat sample app untuk lati
 
 ```bash
 # Playwright
-npx playwright test
+npm i -D @playwright/test
+npx playwright install
+npx playwright test playground/automation/playground-example.spec.js
 
 # Cypress
 npx cypress open
@@ -374,13 +378,14 @@ npm install --registry https://registry.npmmirror.com
 
 ### Sample app tidak bisa diakses
 
-- Pastikan port 3000 tidak digunakan aplikasi lain
+- Pastikan port 4000 tidak digunakan aplikasi lain
 - Coba buka langsung file `examples/sample-app/index.html` di browser (tanpa server)
 
 ### Playwright / Cypress tidak terinstall
 
 ```bash
 # Playwright
+npm i -D @playwright/test
 npx playwright install
 
 # Cypress
